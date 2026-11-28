@@ -3,16 +3,16 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "ptm-ocr"
-version = "0.1.0"
-description = "Batch OCR Processing for Thai Documents using Typhoon OCR API"
+name = "ptm-ocr-parse"
+version = "0.2.0"
+description = "Batch OCR Processing for Thai Documents using Nemotron 3.5 Parse based models"
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.9"
 authors = [
     {name = "NECTEC ThaiLLM Team"}
 ]
-keywords = ["ocr", "thai", "pdf", "typhoon", "batch-processing"]
+keywords = ["ocr", "thai", "pdf", "nemotron", "parse", "batch-processing"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
@@ -27,10 +27,8 @@ classifiers = [
 dependencies = [
     "openai>=1.0.0",
     "python-dotenv",
-    "pillow",
     "pymupdf",
     "tqdm",
-    "typhoon-ocr",
 ]
 
 [project.optional-dependencies]
@@ -44,8 +42,8 @@ dev = [
 ptm-ocr = "ptm_ocr.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/nectec-ptm/ptm-ocr"
-Repository = "https://github.com/nectec-ptm/ptm-ocr"
+Homepage = "https://github.com/9meo/ptm_ocr_parse"
+Repository = "https://github.com/9meo/ptm_ocr_parse"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/ptm_ocr"]

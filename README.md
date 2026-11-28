@@ -1,11 +1,21 @@
-# PTM-OCR
+# PTM-OCR-Parse
 
-Batch OCR Processing for Thai Documents using Typhoon OCR API
+Batch OCR Processing for Thai Documents using **Nemotron 3.5 Parse** based models
+(e.g. [iapp/OpenThai2.2-OCR-Markdown](https://huggingface.co/iapp/OpenThai2.2-OCR-Markdown-20261127),
+a Thai fine-tune of [nvidia/Nemotron-3.5-Parse](https://huggingface.co/nvidia/Nemotron-3.5-Parse))
+served through any OpenAI-compatible endpoint.
 
 ## Installation
 
 ```bash
-pip install ptm-ocr
+pip install ptm-ocr-parse
+```
+
+## Serving the Model (vLLM)
+
+```bash
+hf download iapp/OpenThai2.2-OCR-Markdown-20261127 --local-dir OpenThai2.2-OCR-Markdown
+vllm serve ./OpenThai2.2-OCR-Markdown --served-model-name nemotron-parse --trust-remote-code
 ```
 
 ## Quick Start
@@ -15,9 +25,9 @@ pip install ptm-ocr
 Create a `.env` file or export environment variables:
 
 ```bash
-export OCR_BASE_URL=https://openai.com/v1
-export OCR_API_KEY=your_api_key_here
-export OCR_MODEL=ocr
+export OCR_BASE_URL=http://localhost:8000/v1
+export OCR_API_KEY=EMPTY
+export OCR_MODEL=nemotron-parse
 ```
 
 ### 2. Run OCR
@@ -25,11 +35,11 @@ export OCR_MODEL=ocr
 **Command Line:**
 
 ```bash
-# Basic usage
+# Basic usage (markdown output)
 ptm-ocr data/pdfs
 
 # With options
-ptm-ocr data/pdfs -o output -w 8 -t structure
+ptm-ocr data/pdfs -o output -w 8 -t plain
 ```
 
 **Python API:**
@@ -41,7 +51,7 @@ from ptm_ocr import process_folder, process_pdf_file
 summary = process_folder(
     input_folder="data/pdfs",
     output_folder="output",
-    task_type="default",
+    task_type="markdown",
     max_workers=4
 )
 
@@ -57,7 +67,7 @@ summary = process_pdf_file(
 | Option | Short | Default | Description |
 |--------|-------|---------|-------------|
 | `--output` | `-o` | `output` | Output folder for JSONL files |
-| `--task-type` | `-t` | `default` | OCR task type: `default` or `structure` |
+| `--task-type` | `-t` | `markdown` | OCR output type: `markdown` or `plain` |
 | `--workers` | `-w` | `4` | Number of parallel workers |
 | `--base-url` | | env | Override OCR_BASE_URL |
 | `--api-key` | | env | Override OCR_API_KEY |
@@ -74,8 +84,24 @@ Each line in the output file is a JSON object:
 
 ## Task Types
 
-- **default**: General documents, infographics
-- **structure**: Complex layouts (tables, forms, mixed content)
+- **markdown**: Markdown output; tables are rendered as HTML (supports rowspan/colspan)
+- **plain**: Plain text output
+
+(Legacy task types `default` and `structure` from the Typhoon OCR version
+are accepted as aliases of `markdown`.)
+
+## How It Works
+
+Each PDF page is rendered to a PNG (fitted to 1664×2048, the recommended
+input resolution of Nemotron 3.5 Parse) and sent to the model with the
+Nemotron Parse control-token prompt, e.g.:
+
+```
+</s><s><no_bbox><no_classes><output_markdown><predict_text_in_pic>
+```
+
+Generation uses `temperature=0`, `top_k=1`, `repetition_penalty=1.1`,
+`max_tokens=8744` as recommended for Nemotron Parse.
 
 ## Reading Output
 

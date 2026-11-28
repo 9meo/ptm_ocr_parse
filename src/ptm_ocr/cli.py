@@ -16,18 +16,18 @@ def main():
     load_dotenv()
     
     parser = argparse.ArgumentParser(
-        description="PTM-OCR: Batch OCR Processing for Thai Documents",
+        description="PTM-OCR-Parse: Batch OCR Processing for Thai Documents (Nemotron 3.5 Parse)",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
   ptm-ocr data/pdfs
   ptm-ocr data --output output --workers 8
-  ptm-ocr documents --task-type structure
+  ptm-ocr documents --task-type plain
 
 Environment Variables:
-  OCR_BASE_URL  API endpoint URL
+  OCR_BASE_URL  API endpoint URL (e.g. http://localhost:8000/v1)
   OCR_API_KEY   API authentication key
-  OCR_MODEL     Model name (default: typhoon-ocr-7b)
+  OCR_MODEL     Model name (default: nemotron-parse)
 
 Output format (JSONL):
   Each line contains: {"page": N, "text": "...", "status": "success/error"}
@@ -47,9 +47,10 @@ Output format (JSONL):
     
     parser.add_argument(
         "-t", "--task-type",
-        choices=["default", "structure"],
-        default="default",
-        help="OCR task type (default: default)"
+        choices=["markdown", "plain", "default", "structure"],
+        default="markdown",
+        help="OCR output type: markdown or plain "
+             "(default: markdown; 'default'/'structure' are legacy aliases)"
     )
     
     parser.add_argument(

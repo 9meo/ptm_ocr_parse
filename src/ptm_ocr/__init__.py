@@ -1,8 +1,9 @@
 """
-PTM-OCR: Batch OCR Processing for Thai Documents
+PTM-OCR-Parse: Batch OCR Processing for Thai Documents
+using Nemotron 3.5 Parse based models (e.g. iapp/OpenThai2.2-OCR-Markdown)
 """
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 from .core import (
     process_single_page,
