@@ -11,12 +11,6 @@ served through any OpenAI-compatible endpoint.
 pip install ptm-ocr-parse
 ```
 
-## Serving the Model (vLLM)
-
-```bash
-hf download iapp/OpenThai2.2-OCR-Markdown-20261127 --local-dir OpenThai2.2-OCR-Markdown
-vllm serve ./OpenThai2.2-OCR-Markdown --served-model-name nemotron-parse --trust-remote-code
-```
 
 ## Quick Start
 
