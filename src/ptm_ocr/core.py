@@ -107,10 +107,16 @@ def render_page_to_data_url(pdf_path: str, page_num: int) -> str:
 
 
 def clean_output(text: str) -> str:
-    """Strip Nemotron Parse control tokens from model output."""
+    """
+    Strip Nemotron Parse control tokens from model output and
+    recombine Thai sara am: some vLLM builds emit it as two
+    codepoints (U+0E4D nikhahit + U+0E32 sara aa) instead of U+0E33.
+    """
     if not text:
         return ""
-    return _SPECIAL_TOKEN_RE.sub("", text).strip()
+    text = _SPECIAL_TOKEN_RE.sub("", text)
+    text = text.replace("ํา", "ำ")
+    return text.strip()
 
 
 def process_single_page(
