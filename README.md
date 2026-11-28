@@ -1,7 +1,7 @@
 # PTM-OCR-Parse
 
 Batch OCR Processing for Thai Documents using **Nemotron 3.5 Parse** based models
-(e.g. [iapp/OpenThai2.2-OCR-Markdown](https://huggingface.co/iapp/OpenThai2.2-OCR-Markdown-20261127),
+,
 a Thai fine-tune of [nvidia/Nemotron-3.5-Parse](https://huggingface.co/nvidia/Nemotron-3.5-Parse))
 served through any OpenAI-compatible endpoint.
 
